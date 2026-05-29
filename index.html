@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Element Forge Sandbox</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Element Forge Sandbox">
+        <div>
+          <p class="eyebrow">Nucleosynthesis Lab</p>
+          <h1>Element Forge Sandbox</h1>
+        </div>
+        <div class="stage-switch" aria-label="Nucleosynthesis stage">
+          <button class="stage-button active" type="button" data-stage="bigbang">Big Bang</button>
+          <button class="stage-button" type="button" data-stage="mainsequence">Main Sequence</button>
+          <button class="stage-button" type="button" data-stage="redgiant">Red Giant</button>
+          <button class="stage-button" type="button" data-stage="massivestar">Massive Star</button>
+          <button class="stage-button" type="button" data-stage="explosive">Explosive</button>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Element synthesis workspace">
+        <aside class="panel stage-panel" aria-label="Stage controls and explanation">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Stage</p>
+              <h2 id="stage-title">Big Bang Nucleosynthesis</h2>
+            </div>
+            <span id="stage-era" class="status-pill">3-20 minutes</span>
+          </div>
+
+          <p id="stage-summary" class="stage-summary"></p>
+
+          <div class="control-grid" aria-label="Simulation controls">
+            <button id="play-button" class="primary-button" type="button">Pause</button>
+            <button id="step-button" class="ghost-button" type="button">Step Reaction</button>
+            <button id="reset-button" class="ghost-button" type="button">Reset</button>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-heading">
+              <span>Temperature / Energy</span>
+              <strong id="temperature-value">Hot</strong>
+            </div>
+            <input id="temperature-range" class="range" type="range" min="0" max="100" value="74" aria-label="Temperature and energy" />
+            <p id="temperature-caption" class="small-copy">Higher settings speed up collisions and open heavier fusion channels.</p>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-heading">
+              <span>Simulation Pace</span>
+              <strong id="pace-value">1.0x</strong>
+            </div>
+            <input id="pace-range" class="range" type="range" min="0.5" max="2.5" step="0.1" value="1" aria-label="Simulation pace" />
+          </div>
+
+          <div class="legend" aria-label="Particle legend">
+            <div><span class="legend-dot proton"></span>Proton</div>
+            <div><span class="legend-dot neutron"></span>Neutron</div>
+            <div><span class="legend-dot electron"></span>Electron / positron</div>
+            <div><span class="legend-dot photon"></span>Photon / neutrino</div>
+            <div><span class="legend-dot nucleus"></span>Nucleus</div>
+          </div>
+
+          <div class="recipe-panel">
+            <h3>Stage Reactions</h3>
+            <div id="reaction-list" class="reaction-list"></div>
+          </div>
+        </aside>
+
+        <section class="simulation-panel" aria-label="Live synthesis chamber">
+          <div class="readout-strip">
+            <div>
+              <p class="eyebrow">Live Reaction</p>
+              <h2 id="reaction-name">Deuterium bottleneck breaks</h2>
+            </div>
+            <div id="reaction-kind" class="status-pill">Big Bang</div>
+          </div>
+
+          <div class="equation-card" aria-live="polite">
+            <div id="reaction-equation" class="equation"></div>
+            <p id="reaction-note" class="reaction-note"></p>
+          </div>
+
+          <div class="process-card" aria-label="Detailed reaction process">
+            <div class="process-heading">
+              <div>
+                <p class="eyebrow">Process Microscope</p>
+                <h3>Nucleus vs electron changes</h3>
+              </div>
+              <span id="process-state" class="status-pill soft">Open</span>
+            </div>
+            <div id="process-flow" class="process-flow"></div>
+            <div id="process-steps" class="process-steps"></div>
+          </div>
+
+          <div class="chamber-wrap">
+            <canvas id="synthesis-canvas" class="synthesis-canvas" aria-label="Animated particles and nuclei"></canvas>
+            <div class="chamber-overlay">
+              <div>
+                <span>Products forming</span>
+                <strong id="product-focus">He-4, D, He-3, Li-7</strong>
+              </div>
+              <div>
+                <span>Conserved</span>
+                <strong id="conserved-focus">charge + nucleons</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="abundance-panel">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">Abundance Sketch</p>
+                <h2 id="abundance-title">Big Bang relic mix</h2>
+              </div>
+              <span class="status-pill soft">not to scale</span>
+            </div>
+            <div id="abundance-bars" class="abundance-bars"></div>
+          </div>
+        </section>
+
+        <aside class="panel inspector-panel" aria-label="Element builder and event log">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Element Builder</p>
+              <h2 id="element-title">Helium-4</h2>
+            </div>
+            <span id="element-symbol" class="element-symbol">He</span>
+          </div>
+
+          <div class="atom-card">
+            <canvas id="atom-canvas" class="atom-canvas" aria-label="Selected atom structure"></canvas>
+            <div id="atom-counts" class="atom-counts"></div>
+          </div>
+
+          <div class="element-picker" aria-label="Element presets">
+            <button class="element-button" type="button" data-element="H1">H-1</button>
+            <button class="element-button" type="button" data-element="D2">D</button>
+            <button class="element-button active" type="button" data-element="He4">He-4</button>
+            <button class="element-button" type="button" data-element="Li7">Li-7</button>
+            <button class="element-button" type="button" data-element="C12">C-12</button>
+            <button class="element-button" type="button" data-element="O16">O-16</button>
+            <button class="element-button" type="button" data-element="Fe56">Fe-56</button>
+            <button class="element-button" type="button" data-element="Au197">Au-197</button>
+          </div>
+
+          <div class="explain-panel">
+            <h3>What Changes?</h3>
+            <p id="element-explanation"></p>
+          </div>
+
+          <div class="event-log">
+            <div class="event-log-header">
+              <h3>Reaction Log</h3>
+              <button id="clear-log-button" class="icon-button" type="button" aria-label="Clear reaction log" title="Clear log">x</button>
+            </div>
+            <ol id="event-log-list"></ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
